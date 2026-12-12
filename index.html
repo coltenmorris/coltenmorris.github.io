@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Scopex</title>
+<meta name="description" content="Winter Scopex: brand partnerships and Instagram analytics.">
+<link rel="preload" href="fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Inter"; font-weight: 300; font-display: swap; src: url("fonts/inter-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+html { min-height: 100%; background: linear-gradient(165deg, #2c6194 0%, #3e79ae 48%, #5d92c3 100%) fixed; background-color: #3e79ae; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: #fff; background: transparent;
+  font: 15px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+#snow { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 12vh 40px 60px; }
+h1 { margin: 0; font-weight: 600; font-size: clamp(40px, 7.4vw, 104px); line-height: 0.95; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+.lede { margin: 18px 0 0; max-width: 440px; color: rgba(255, 255, 255, 0.9); font-size: 15px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 56px; }
+.card { position: relative; display: flex; flex-direction: column; min-height: 280px; padding: 30px 32px; border-radius: 28px;
+  color: #fff; text-decoration: none; overflow: hidden;
+  background: linear-gradient(165deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 38%, rgba(255,255,255,.02) 60%, rgba(255,255,255,.09) 100%), rgba(18, 50, 90, 0.36);
+  -webkit-backdrop-filter: blur(22px) saturate(135%); backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.38); border-top-color: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.1), 0 18px 40px -12px rgba(8, 30, 62, 0.45);
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
+.card:hover, .card:focus-visible { transform: translateY(-4px); background-color: rgba(18, 50, 90, 0.46);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 26px 50px -14px rgba(8, 30, 62, 0.55); outline: none; }
+.card:focus-visible { border-color: #ffd3df; }
+.kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
+.card h2 { margin: 14px 0 0; font-weight: 600; font-size: clamp(30px, 3.6vw, 48px); line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; }
+.card p { margin: 14px 0 0; max-width: 360px; color: rgba(255, 255, 255, 0.9); }
+.foot { margin-top: auto; padding-top: 26px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.stat { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); font-weight: 500; }
+.stat b { display: block; font-size: 30px; font-weight: 600; letter-spacing: 0; color: #fff; text-transform: none; line-height: 1.1; }
+.go { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; background: rgba(255, 255, 255, 0.92); color: #1f4f80; transition: gap .25s ease; }
+.card:hover .go { gap: 14px; }
+/* the whole Analytics card opens /analytics/, except its Live followers button */
+.cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.cover:focus-visible { outline: 2px solid #ffd3df; outline-offset: -3px; }
+.card:has(.cover:hover) { transform: translateY(-4px); background-color: rgba(18, 50, 90, 0.46); }
+.card:has(.cover:hover) .go { gap: 14px; }
+.btns { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.live { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-decoration: none;
+  background: linear-gradient(170deg, rgba(255,255,255,.2), rgba(255,255,255,.06)); border: 1px solid rgba(255,255,255,.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+.live:hover, .live:focus-visible { background: rgba(255, 255, 255, 0.28); outline: none; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #ff6b81; box-shadow: 0 0 0 0 rgba(255,107,129,.7); animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,107,129,.7); } 70% { box-shadow: 0 0 0 8px rgba(255,107,129,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,129,0); } }
+footer { padding: 22px 40px 36px; font-size: 12px; color: rgba(255, 255, 255, 0.75); text-align: center; }
+@media (max-width: 760px) {
+  main { padding: 9vh 18px 40px; }
+  h1 { font-size: 10.2vw; }
+  .card h2 { font-size: 9vw; }
+  .cards { grid-template-columns: 1fr; gap: 18px; margin-top: 36px; }
+  .card { min-height: 220px; padding: 24px; border-radius: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .card, .go { transition: none; } .dot { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <h1>Winter Scopex</h1>
+  <p class="lede">Brand partnerships and Instagram analytics, kept up to date automatically.</p>
+  <div class="cards">
+    <a class="card" href="/sponsorships/">
+      <span class="kicker">Brand deals</span>
+      <h2>Sponsorships</h2>
+      <p>Every brand deal from the inbox: what is due, what is agreed and what is still in discussion.</p>
+      <div class="foot"><span class="stat">Updated twice a day</span><span class="go">Open <span aria-hidden="true">→</span></span></div>
+    </a>
+    <div class="card">
+      <a class="cover" href="/analytics/" aria-label="Open Analytics"></a>
+      <span class="kicker">Instagram</span>
+      <h2>Analytics</h2>
+      <p>Media kit and video analytics: followers, views, engagement and top reels.</p>
+      <div class="foot"><span class="stat" id="ig-stat">Updated three times a day</span>
+        <span class="btns"><a class="live" href="https://winter-media.streamlit.app/creator" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Live followers</a><span class="go">Open <span aria-hidden="true">→</span></span></span></div>
+    </div>
+  </div>
+</main>
+<footer>winterscopex.com</footer>
+<script>
+// Show the latest follower count from the analytics site, if it loads.
+(function () {
+  var s = document.createElement("script");
+  s.src = "/winter-ig/data.js?v=" + Date.now();
+  s.onload = function () {
+    try {
+      var f = (window.DATA && window.DATA.followers) || [];
+      var n = f.length ? f[f.length - 1].n : null;
+      if (n) {
+        var t = n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n);
+        document.getElementById("ig-stat").innerHTML = "<b></b>followers";
+        document.querySelector("#ig-stat b").textContent = t;
+      }
+    } catch (e) {}
+  };
+  document.head.appendChild(s);
+})();
+</script>
+<script src="snow.js" defer></script>
+</body>
+</html>
