@@ -101,7 +101,7 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
 // Show the latest follower count from the analytics site, if it loads.
 (function () {
   var s = document.createElement("script");
-  s.src = "/Winter-ig/data.js?v=" + Date.now();
+  s.src = "/winter-ig/data.js?v=" + Date.now();
   s.onload = function () {
     try {
       var f = (window.DATA && window.DATA.followers) || [];
