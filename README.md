@@ -11,4 +11,4 @@ How it works: this repo is the GitHub Pages *user site* (`coltenmorris.github.io
 
 The Analytics card also has a **Live followers** button that opens the live follower ticker in the Streamlit app (https://winter-media.streamlit.app/creator), which keeps the Instagram token on its server.
 
-Files: `index.html` (the page), `snow.js` (falling pink snow), `fonts/` (Inter, SIL Open Font License), and `sponsorships/` and `analytics/` (short redirects).
+Files: `index.html` (the page), `fonts/` (Schibsted Grotesk, SIL Open Font License; the page matches the winter-ig analytics design), and `sponsorships/` and `analytics/` (short redirects).
