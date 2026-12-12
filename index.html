@@ -36,7 +36,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; color: var(--mi
 
 .wrap { position: relative; z-index: 1; flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; }
 nav.top { display: flex; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 14px; font-size: .92rem; }
-nav.top b { font-weight: 700; letter-spacing: -.01em; }
+nav.top .home { font-weight: 700; letter-spacing: -.01em; color: var(--mist); text-decoration: none; }
 h1 { margin: 64px 0 0; font-weight: 700; font-size: clamp(3.4rem, 11vw, 8.4rem); line-height: .88; letter-spacing: -.055em; color: var(--mist); }
 .lede { margin: 18px 0 0; max-width: 48ch; color: var(--stone); }
 
@@ -50,16 +50,8 @@ h1 { margin: 64px 0 0; font-weight: 700; font-size: clamp(3.4rem, 11vw, 8.4rem);
 .foot { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--rule); display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .stat { color: var(--stone); font-size: .88rem; font-weight: 500; }
 .stat b { display: block; font-size: clamp(2.2rem, 4.4vw, 3.2rem); font-weight: 800; line-height: .9; letter-spacing: -.06em; color: var(--fern); margin-bottom: 8px; }
-.btns { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .go { flex: none; display: inline-block; background: var(--mist); color: var(--abyss); padding: 10px 18px; font: 600 .92rem var(--sans); }
 .card:hover .go { background: var(--lamp); }
-.cover { position: absolute; inset: 0; z-index: 1; }
-.cover:focus-visible { outline: 2px solid var(--lamp); outline-offset: -2px; }
-.live { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; font: 500 .92rem var(--sans);
-  color: var(--mist); text-decoration: none; border: 1px solid var(--rule); background: transparent; }
-.live:hover, .live:focus-visible { border-color: var(--stone); }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fern); box-shadow: 0 0 0 0 rgba(143,175,120,.7); animation: pulse 1.8s infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(143,175,120,.7); } 70% { box-shadow: 0 0 0 8px rgba(143,175,120,0); } 100% { box-shadow: 0 0 0 0 rgba(143,175,120,0); } }
 footer { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 32px 40px; color: var(--stone); font-size: .85rem; }
 footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
 
@@ -70,13 +62,13 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
   .cards { grid-template-columns: 1fr; gap: 14px; margin-top: 36px; }
   .card { min-height: 240px; padding: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { .thermal i, .dot { animation: none !important; } .card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .thermal i { animation: none !important; } .card { transition: none; } }
 </style>
 </head>
 <body>
 <div class="thermal" aria-hidden="true"><i></i><i></i><i></i></div>
 <main class="wrap">
-  <nav class="top"><b>@winterscopex</b></nav>
+  <nav class="top"><a class="home" href="/" aria-current="page">Home</a></nav>
   <h1>winter<br>scopex</h1>
   <p class="lede">Brand partnerships and Instagram analytics, kept up to date automatically.</p>
   <div class="cards">
@@ -86,14 +78,12 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
       <p>Every brand deal from the inbox: what is due, what is agreed and what is still in discussion.</p>
       <div class="foot"><span class="stat">Updated twice a day</span><span class="go">Open →</span></div>
     </a>
-    <div class="card">
-      <a class="cover" href="/analytics/" aria-label="Open Analytics"></a>
+    <a class="card" href="/analytics/">
       <span class="kicker">Instagram</span>
       <h2>Analytics</h2>
       <p>Media kit and video analytics: followers, views, engagement and top reels.</p>
-      <div class="foot"><span class="stat" id="ig-stat">Updated three times a day</span>
-        <span class="btns"><a class="live" href="https://winter-media.streamlit.app/creator" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Live followers</a><span class="go">Open →</span></span></div>
-    </div>
+      <div class="foot"><span class="stat" id="ig-stat">Updated three times a day</span><span class="go">Open →</span></div>
+    </a>
   </div>
 </main>
 <footer><div>winterscopex.com</div></footer>
