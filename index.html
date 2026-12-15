@@ -58,7 +58,19 @@ h1 { margin: 64px 0 0; font-weight: 700; font-size: clamp(3.4rem, 11vw, 8.4rem);
 footer { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 32px 40px; color: var(--stone); font-size: .85rem; }
 footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
 
+.today { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 40px; background: var(--rule); border: 1px solid var(--rule); }
+.today .t { display: flex; flex-direction: column; gap: 8px; min-height: 168px; padding: 20px 22px; background: rgba(20, 28, 23, .92); }
+.t-k { color: var(--stone); font-size: .86rem; font-weight: 500; }
+.t-v { display: block; font-weight: 700; font-size: 2.4rem; line-height: 1; letter-spacing: -.035em; color: var(--mist); }
+.t-v.up { color: var(--fern); } .t-v.late { color: var(--lamp); }
+.t-l { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: .9rem; color: var(--mist); }
+.t-l li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-l .k { color: var(--stone); margin-right: 6px; }
+.t-s { margin: 6px 0 0; color: var(--stone); font-size: .86rem; }
+.t-s a, .t-l a { color: var(--fern); }
 @media (max-width: 760px) {
+  .today { grid-template-columns: 1fr; margin-top: 28px; }
+  .today .t { min-height: 0; }
   .wrap { padding: 20px 16px 40px; }
   footer { padding: 0 16px 32px; }
   h1 { margin-top: 40px; font-size: 17vw; }
@@ -73,7 +85,11 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
 <main class="wrap">
   <nav class="top" aria-label="winterscopex.com"><a class="home" href="/" aria-current="page">Home</a><a href="/sponsor-tracker/">Deals</a><a href="/sponsor-tracker/unanswered.html">Unanswered</a><a href="/winter-ig/">Media kit</a><a href="/winter-ig/analytics.html">Analytics</a></nav>
   <h1>winter<br>scopex</h1>
-  <p class="lede">Brand partnerships and Instagram analytics, kept up to date automatically.</p>
+  <p class="lede">What's due and how the account is growing.</p>
+  <section class="today" aria-label="Today">
+    <div class="t" id="t-due"><span class="t-k">Due today</span><div class="t-b"><span class="t-v">–</span></div></div>
+    <div class="t" id="t-fol"><span class="t-k">Followers this week</span><div class="t-b"><span class="t-v">–</span></div></div>
+  </section>
   <div class="cards">
     <a class="card" href="/sponsorships/">
       <span class="kicker">Brand deals</span>
@@ -106,8 +122,64 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
         var b = document.createElement("b"); b.textContent = t; el.prepend(b);
       }
     } catch (e) {}
+    if (window.followersWeek) window.followersWeek();
   };
   document.head.appendChild(s);
+})();
+
+// Today: due items come from the encrypted deal summary, unlocked with the key
+// your browser saved when you ticked "Remember on this device" on the deal board.
+(function () {
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function body(id) { var b = document.querySelector("#" + id + " .t-b"); b.textContent = ""; return b; }
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function nice(s) { var d = new Date(s + "T12:00:00"); return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+  function locked(msg) {
+    ["t-due"].forEach(function (id) {
+      var b = body(id), p = el("p", "t-s"), a = el("a", null, "Unlock the deal board"); a.href = "/sponsor-tracker/";
+      p.appendChild(a); p.appendChild(document.createTextNode(msg)); b.appendChild(p);
+    });
+  }
+  var k = null; try { k = localStorage.getItem("deals-key"); } catch (e) {}
+  if (!k || !window.crypto || !crypto.subtle) { locked(" with “Remember on this device” ticked to see this here."); }
+  else {
+    var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+    fetch("/sponsor-tracker/summary.enc?v=" + Date.now(), { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("none"); return r.json();
+    }).then(function (d) {
+      return crypto.subtle.importKey("raw", b64(k), "AES-GCM", false, ["decrypt"]).then(function (key) {
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(d.iv) }, key, b64(d.ct));
+      });
+    }).then(function (buf) {
+      var S = JSON.parse(new TextDecoder().decode(buf)), today = iso(new Date());
+      var todays = S.due.filter(function (x) { return x.date === today; });
+      var late = S.due.filter(function (x) { return x.date < today; });
+      var next = S.due.filter(function (x) { return x.date > today; })[0];
+      var b = body("t-due");
+      b.appendChild(el("span", "t-v" + (late.length ? " late" : ""), String(todays.length)));
+      var ul = el("ul", "t-l");
+      todays.slice(0, 3).forEach(function (x) { var li = el("li"); li.appendChild(el("span", "k", x.kind)); li.appendChild(document.createTextNode(x.brand)); li.title = x.what; ul.appendChild(li); });
+      if (ul.childNodes.length) b.appendChild(ul);
+      var note = [];
+      if (late.length) note.push(late.length + " late");
+      if (next) note.push("Next: " + next.kind.toLowerCase() + " for " + next.brand + ", " + nice(next.date));
+      if (!todays.length && !note.length) note.push("Nothing scheduled.");
+      if (note.length) b.appendChild(el("p", "t-s", note.join(" · ")));
+    }).catch(function () { locked(" again to see this here (the saved password changed or the summary isn't built yet)."); });
+  }
+  // Followers this week, from the public Instagram data (loaded above)
+  window.followersWeek = function () {
+    try {
+      var f = (window.DATA && window.DATA.followers) || []; if (f.length < 2) return;
+      var last = f[f.length - 1], cut = new Date(last.date + "T12:00:00"); cut.setDate(cut.getDate() - 7);
+      var c = iso(cut), base = f[0];
+      f.forEach(function (x) { if (x.date <= c) base = x; });
+      var diff = last.n - base.n, b = body("t-fol");
+      b.appendChild(el("span", "t-v" + (diff > 0 ? " up" : ""), (diff > 0 ? "+" : diff < 0 ? "−" : "") + Math.abs(diff).toLocaleString("en-US")));
+      b.appendChild(el("p", "t-s", last.n.toLocaleString("en-US") + " now, since " + nice(base.date)));
+    } catch (e) {}
+  };
+  if (window.DATA) window.followersWeek();
 })();
 </script>
 </body>
