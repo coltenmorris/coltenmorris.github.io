@@ -36,8 +36,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; color: var(--mi
 @keyframes thermB { 0% { transform: translate3d(0,0,0) rotate(0) scale(1.05); } 50% { transform: translate3d(-9%,5%,0) rotate(-18deg) scale(1); } 100% { transform: translate3d(7%,-8%,0) rotate(10deg) scale(1.14); } }
 
 .wrap { position: relative; z-index: 1; flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; }
-nav.top { display: flex; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 14px; font-size: .92rem; }
-nav.top .home { font-weight: 700; letter-spacing: -.01em; color: var(--mist); text-decoration: none; }
+nav.top { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 14px; font-size: .92rem; }
+nav.top .home { margin-right: auto; font-weight: 700; letter-spacing: -.01em; color: var(--mist); text-decoration: none; }
+nav.top a:not(.home) { color: var(--stone); font-weight: 500; text-decoration: none; }
+nav.top a:not(.home):hover { color: var(--mist); }
 h1 { margin: 64px 0 0; font-weight: 700; font-size: clamp(3.4rem, 11vw, 8.4rem); line-height: .88; letter-spacing: -.055em; color: var(--mist); }
 .lede { margin: 18px 0 0; max-width: 48ch; color: var(--stone); }
 
@@ -69,7 +71,7 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
 <body>
 <div class="thermal" aria-hidden="true"><i></i><i></i><i></i></div>
 <main class="wrap">
-  <nav class="top"><a class="home" href="/" aria-current="page">Home</a></nav>
+  <nav class="top" aria-label="winterscopex.com"><a class="home" href="/" aria-current="page">Home</a><a href="/sponsor-tracker/">Deals</a><a href="/sponsor-tracker/unanswered.html">Unanswered</a><a href="/winter-ig/">Media kit</a><a href="/winter-ig/analytics.html">Analytics</a></nav>
   <h1>winter<br>scopex</h1>
   <p class="lede">Brand partnerships and Instagram analytics, kept up to date automatically.</p>
   <div class="cards">
@@ -82,7 +84,7 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
     <a class="card" href="/analytics/">
       <span class="kicker">Instagram</span>
       <h2>Analytics</h2>
-      <p>Media kit and video analytics: followers, views, engagement and top reels.</p>
+      <p>Followers, views, engagement, the best times to post and every reel. The media kit is in the menu.</p>
       <div class="foot"><span class="stat" id="ig-stat">Updated three times a day</span><span class="go">Open →</span></div>
     </a>
   </div>
