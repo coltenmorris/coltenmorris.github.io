@@ -62,7 +62,8 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
 .today .t { display: flex; flex-direction: column; gap: 8px; min-height: 168px; padding: 20px 22px; background: rgba(20, 28, 23, .92); }
 .t-k { color: var(--stone); font-size: .86rem; font-weight: 500; }
 .t-v { display: block; font-weight: 700; font-size: 2.4rem; line-height: 1; letter-spacing: -.035em; color: var(--mist); }
-.t-v.up { color: var(--fern); } .t-v.late { color: var(--lamp); }
+.t-v.up { color: var(--fern); } .t-v.late { color: #D98C78; }
+.t.is-late .t-k { color: #D98C78; font-weight: 600; }
 .t-l { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: .9rem; color: var(--mist); }
 .t-l li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .t-l .k { color: var(--stone); margin-right: 6px; }
@@ -70,6 +71,9 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
 .t-s a, .t-l a { color: var(--fern); }
 @media (max-width: 760px) {
   .today { grid-template-columns: 1fr; margin-top: 28px; }
+  nav.top { flex-wrap: nowrap; gap: 18px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-right: 24px;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  nav.top::-webkit-scrollbar { display: none; }
   .today .t { min-height: 0; }
   .wrap { padding: 20px 16px 40px; }
   footer { padding: 0 16px 32px; }
@@ -95,7 +99,7 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
       <span class="kicker">Brand deals</span>
       <h2>Sponsorships</h2>
       <p>Every brand deal from the inbox: what is due, what is agreed and what is still in discussion.</p>
-      <div class="foot"><span class="stat">Updated daily at noon Eastern</span><span class="go">Open →</span></div>
+      <div class="foot"><span class="stat">Updated daily at 9 AM Pacific</span><span class="go">Open →</span></div>
     </a>
     <a class="card" href="/analytics/">
       <span class="kicker">Instagram</span>
@@ -155,13 +159,17 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
       var todays = S.due.filter(function (x) { return x.date === today; });
       var late = S.due.filter(function (x) { return x.date < today; });
       var next = S.due.filter(function (x) { return x.date > today; })[0];
-      var b = body("t-due");
-      b.appendChild(el("span", "t-v" + (late.length ? " late" : ""), String(todays.length)));
+      var b = body("t-due"), card = document.getElementById("t-due");
+      // anything late is the headline; otherwise what is due today
+      var main = late.length ? late : todays;
+      card.classList.toggle("is-late", late.length > 0);
+      card.querySelector(".t-k").textContent = late.length ? "Late" : "Due today";
+      b.appendChild(el("span", "t-v" + (late.length ? " late" : ""), String(main.length)));
       var ul = el("ul", "t-l");
-      todays.slice(0, 3).forEach(function (x) { var li = el("li"); li.appendChild(el("span", "k", x.kind)); li.appendChild(document.createTextNode(x.brand)); li.title = x.what; ul.appendChild(li); });
+      main.slice(0, 3).forEach(function (x) { var li = el("li"); li.appendChild(el("span", "k", x.kind)); li.appendChild(document.createTextNode(x.brand)); li.title = x.what; ul.appendChild(li); });
       if (ul.childNodes.length) b.appendChild(ul);
       var note = [];
-      if (late.length) note.push(late.length + " late");
+      if (late.length && todays.length) note.push(todays.length + " due today");
       if (next) note.push("Next: " + next.kind.toLowerCase() + " for " + next.brand + ", " + nice(next.date));
       if (!todays.length && !note.length) note.push("Nothing scheduled.");
       if (note.length) b.appendChild(el("p", "t-s", note.join(" · ")));
