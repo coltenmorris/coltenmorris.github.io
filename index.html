@@ -175,12 +175,26 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
   window.followersWeek = function () {
     try {
       var f = (window.DATA && window.DATA.followers) || []; if (f.length < 2) return;
-      var last = f[f.length - 1], cut = new Date(last.date + "T12:00:00"); cut.setDate(cut.getDate() - 7);
+      var last = f[f.length - 1];
+      function show(diff, note) {
+        var b = body("t-fol");
+        b.appendChild(el("span", "t-v" + (diff > 0 ? " up" : ""), (diff > 0 ? "+" : diff < 0 ? "−" : "") + Math.abs(diff).toLocaleString("en-US")));
+        b.appendChild(el("p", "t-s", last.n.toLocaleString("en-US") + " now, " + note));
+      }
+      // Instagram's own follows minus unfollows, for the last 7 full days it has counted
+      var days = (window.DATA.daily || []).filter(function (x) { return x.net != null; }).slice(-7);
+      if (days.length === 7) {
+        var gap = function (a, b) { return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); };
+        if (gap(days[0].date, days[6].date) === 6 && gap(days[6].date, last.date) <= 3) {
+          show(days.reduce(function (s, x) { return s + x.net; }, 0), nice(days[0].date) + " to " + nice(days[6].date));
+          return;
+        }
+      }
+      // otherwise compare the saved totals
+      var cut = new Date(last.date + "T12:00:00"); cut.setDate(cut.getDate() - 7);
       var c = iso(cut), base = f[0];
       f.forEach(function (x) { if (x.date <= c) base = x; });
-      var diff = last.n - base.n, b = body("t-fol");
-      b.appendChild(el("span", "t-v" + (diff > 0 ? " up" : ""), (diff > 0 ? "+" : diff < 0 ? "−" : "") + Math.abs(diff).toLocaleString("en-US")));
-      b.appendChild(el("p", "t-s", last.n.toLocaleString("en-US") + " now, since " + nice(base.date)));
+      show(last.n - base.n, "since " + nice(base.date));
     } catch (e) {}
   };
   if (window.DATA) window.followersWeek();
