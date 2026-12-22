@@ -49,7 +49,7 @@ h1 { margin: 64px 0 0; font-weight: 700; font-size: clamp(3.4rem, 11vw, 8.4rem);
 .card:hover, .card:focus-within { border-color: rgba(211,219,207,.32); background: #17211B; }
 .kicker { font-size: .82rem; font-weight: 500; color: var(--stone); }
 .card h2 { margin: 10px 0 0; font-weight: 700; font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1; letter-spacing: -.045em; }
-.card p { margin: 12px 0 0; max-width: 40ch; color: var(--stone); }
+.card p { margin: 12px 0 20px; max-width: 40ch; color: var(--stone); }
 .foot { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--rule); display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .stat { color: var(--stone); font-size: .88rem; font-weight: 500; }
 .stat b { display: block; font-size: clamp(2.2rem, 4.4vw, 3.2rem); font-weight: 800; line-height: .9; letter-spacing: -.06em; color: var(--fern); margin-bottom: 8px; }
@@ -70,8 +70,7 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
 .t-s a, .t-l a { color: var(--fern); }
 @media (max-width: 760px) {
   .today { grid-template-columns: 1fr; margin-top: 28px; }
-  nav.top { flex-wrap: nowrap; gap: 18px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-right: 24px;
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  nav.top { flex-wrap: nowrap; gap: clamp(5px, 15.5vw - 45px, 18px); overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: clamp(.82rem, 3.7vw, .92rem); }
   nav.top::-webkit-scrollbar { display: none; }
   nav.top { margin-top: -9px; padding-bottom: 5px; }
   nav.top a { display: inline-flex; align-items: center; min-height: 40px; }
@@ -106,7 +105,7 @@ footer div { padding-top: 14px; border-top: 1px solid var(--rule); }
       <span class="kicker">Instagram</span>
       <h2>Analytics</h2>
       <p>Followers, views, engagement, the best times to post and every reel. The media kit is in the menu.</p>
-      <div class="foot"><span class="stat" id="ig-stat">Updated three times a day</span><span class="go">Open →</span></div>
+      <div class="foot"><span class="stat" id="ig-stat">Updated a few times a day</span><span class="go">Open →</span></div>
     </a>
   </div>
 </main>
